@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>JP→EN OCR Overlay</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <h1>JP → EN OCR</h1>
+      <p>Translate Japanese text on an image and overlay English on it.</p>
+    </header>
+
+    <label class="drop" id="dropZone" for="fileInput">
+      <input type="file" id="fileInput" accept="image/*" hidden />
+      <span>Drop an image here or click to choose</span>
+    </label>
+
+    <div class="actions">
+      <button id="runBtn" type="button" disabled>Translate &amp; Overlay</button>
+      <button id="saveBtn" type="button" disabled>Save PNG</button>
+    </div>
+
+    <p class="status" id="status">Ready. Or right‑click any image on a page → OCR Translate…</p>
+
+    <div class="preview">
+      <figure>
+        <figcaption>Original</figcaption>
+        <img id="original" alt="Original preview" />
+      </figure>
+      <figure>
+        <figcaption>Overlay</figcaption>
+        <img id="result" alt="Result preview" />
+      </figure>
+    </div>
+
+    <pre class="log" id="log"></pre>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
